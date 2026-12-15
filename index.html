@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>if(location.protocol==="file:")location.replace("http://localhost:3000/");</script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111716"><title>Field Log | Traffic Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/styles.css"><link rel="stylesheet" href="style/site.css?v=20261212-9">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#gallery" aria-label="Traffic Tech home"><img src="assets/brand.png" alt="Traffic Tech"><span class="brand-caption">FIELD OPERATIONS</span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="gallery"><span class="nav-icon">▦</span> Work gallery <span class="nav-count" id="gallery-count">00</span></button>
+        <button class="nav-item" data-view="insights"><span class="nav-icon">▥</span> Work insights</button>
+      </nav>
+      <div class="sidebar-rule"></div>
+      <div class="side-label">YOUR VIEW</div>
+      <div class="sidebar-note"><span class="live-dot"></span><div><strong>Live field log</strong><small>Updates as work is posted</small></div></div>
+      <div class="side-bottom"><button class="week-card" id="open-report" type="button"><span class="week-icon">◷</span><div><strong>Weekly report</strong><small>Saturday to Thursday</small></div><span class="week-arrow">↗</span></button><span class="version">TRAFFIC TECH GROUP <span>·</span> KSA</span></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Field operations</span><i>/</i><strong id="crumb-current">Work gallery</strong></div>
+        <div class="top-actions"><span class="top-date" id="today-label"></span><button class="icon-button theme-toggle" id="theme-toggle" aria-label="Toggle light and dark theme" title="Toggle theme">☼</button><div id="account-area"></div></div>
+      </header>
+      <section class="page-content">
+        <section class="page-view" id="view-gallery">
+          <div class="hero-row"><div><div class="eyebrow"><span class="eyebrow-mark"></span> FIELD ACTIVITY OVERVIEW</div><h1>Good work, <span>on the ground.</span></h1><p class="intro">A clear view of the work happening across our sites.</p></div><div class="hero-right"><span class="sync-indicator"><span></span> FIELD LOG</span><div class="hero-date" id="hero-date"></div></div></div>
+          <div class="metric-row" id="metrics"></div>
+          <section class="gallery-panel panel">
+            <div class="panel-heading"><div><div class="eyebrow">SITE ACTIVITY</div><h2>Recent work</h2><p class="subheading">Browse the latest updates from the field.</p></div><button class="button button-primary upload-entry" id="open-upload">＋ <span>New work update</span></button></div>
+            <div class="filter-bar"><div class="filter-search-row"><label class="search-field"><span>⌕</span><input id="search-input" type="search" placeholder="Search sites, descriptions…" aria-label="Search work"></label></div><div class="filter-controls"><label class="filter-select"><span>Project</span><select id="project-filter"><option value="">All projects</option></select></label><div class="filter-with-add"><label class="filter-select"><span>Task type</span><select id="category-filter"><option value="">All task types</option></select></label><button class="filter-add-button hidden" id="add-task-type-filter" type="button" title="Add a task type" aria-label="Add a task type">＋</button></div><div class="filter-with-add"><label class="filter-select"><span>Status</span><select id="status-filter"><option value="">All statuses</option></select></label><button class="filter-add-button hidden" id="add-status-filter" type="button" title="Add a status" aria-label="Add a status">＋</button></div><label class="filter-select"><span>Location</span><select id="location-filter"><option value="">All locations</option></select></label><label class="filter-select sort-filter"><span>Date</span><select id="sort-filter" aria-label="Sort work by date"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label><button class="filter-reset" id="reset-filters">Reset <span>↻</span></button></div></div>
+            <div class="active-filters" id="active-filters"></div><div class="gallery-grid" id="gallery-grid"></div><div class="empty-state hidden" id="empty-state"><span class="empty-icon">⌕</span><h3>No work updates found</h3><p>Try adjusting your search or filters.</p><button class="button button-soft" id="clear-empty-filters">Clear all filters</button></div><div class="pagination" id="pagination"></div>
+          </section>
+          <footer class="page-footer"><span><b>TTG</b> &nbsp; Field work, clearly tracked.</span><span>TRAFFIC TECH GROUP &nbsp;·&nbsp; SAUDI ARABIA</span></footer>
+        </section>
+        <section class="page-view hidden" id="view-insights">
+          <div class="print-report-header"><img src="assets/brand.png" alt="Traffic Tech"><div class="print-report-title"><strong>Traffic Tech Field Work Report</strong><span id="print-report-period"></span></div><div class="print-generated">Generated <span id="report-generated-at"></span></div></div>
+          <div class="hero-row"><div><div class="eyebrow"><span class="eyebrow-mark"></span> OPERATIONAL PULSE</div><h1>Work, <span>in focus.</span></h1><p class="intro">A simple picture of progress across our activities.</p><p class="report-date-label" id="report-date-label"></p></div><div class="hero-right report-control"><div class="report-period-control"><label>REPORT PERIOD<select id="report-range"><option value="week" selected>Weekly · Saturday–Thursday</option><option value="today">Today</option><option value="yesterday">Yesterday</option><option value="month">This month</option><option value="last-month">Last month</option><option value="custom">Custom dates</option></select></label><div class="custom-report-dates hidden" id="custom-report-dates"><label>FROM<input id="report-start" type="date"></label><label>TO<input id="report-end" type="date"></label></div></div><button class="button button-primary" id="export-report">↓ &nbsp; Export PDF</button></div></div>
+          <div class="metric-row" id="insight-metrics"></div>
+          <section class="panel report-feature hidden" id="report-feature"><div class="report-feature-heading"><div class="eyebrow">FIELD HIGHLIGHTS</div><h2>Site photos</h2><p>First image from each work day, with date and description.</p></div><div class="report-photo-grid" id="report-photo-grid"></div></section>
+          <div class="chart-layout"><section class="panel chart-panel"><div class="panel-heading compact"><div><div class="eyebrow">WORK DISTRIBUTION</div><h2>Activity by category</h2><p class="subheading">Where the team has been working.</p></div><span class="chart-unit">UPDATES</span></div><div class="bar-chart" id="category-chart"></div></section><section class="panel chart-panel status-panel"><div class="panel-heading compact"><div><div class="eyebrow">PROGRESS CHECK</div><h2>Status breakdown</h2><p class="subheading">A snapshot of current delivery.</p></div></div><div class="status-chart-wrap"><div class="donut-chart" id="donut-chart"><div><strong id="donut-total">0</strong><small>UPDATES</small></div></div><div class="legend-list" id="status-legend"></div></div></section></div>
+          <section class="panel category-progress"><div class="panel-heading compact"><div><div class="eyebrow">CATEGORY PERFORMANCE</div><h2>Completion by work type</h2><p class="subheading">Completed updates as a share of each category.</p></div></div><div class="progress-table" id="progress-table"></div></section><div class="report-footnote">Weekly reports include up to six daily photos. Short periods include one photo; periods longer than seven days omit photos. Export and choose “Save as PDF” in the print dialog.</div>
+          <footer class="page-footer"><span><b>TTG</b> &nbsp; Field work, clearly tracked.</span><span>TRAFFIC TECH GROUP &nbsp;·&nbsp; SAUDI ARABIA</span></footer><div class="print-report-footer">Developed by <strong>VM Nasarudheen sha</strong></div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <div class="modal-backdrop hidden" id="login-modal"><div class="modal login-modal"><button class="modal-close" data-close="login-modal" aria-label="Close">×</button><div class="modal-brand">TT<span>G</span></div><div class="eyebrow">TEAM ACCESS</div><h2>Welcome back.</h2><p class="modal-copy">Sign in to your Traffic Tech field workspace.</p><form id="login-form"><label>Username<input name="username" autocomplete="username" required placeholder="Enter username"></label><label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Enter password"></label><div class="login-error" id="login-error"></div><button class="button button-primary full-button" type="submit">Sign in <span>→</span></button></form><div class="demo-hint">DEMO ACCESS &nbsp;·&nbsp; <span>user1 / user2 / user3</span> &nbsp;·&nbsp; <span>123456</span></div></div></div>
+  <div class="modal-backdrop hidden" id="upload-modal"><div class="modal upload-modal"><button class="modal-close" data-close="upload-modal" aria-label="Close">×</button><div class="eyebrow">FIELD ENTRY</div><h2>Post a work update</h2><p class="modal-copy">Add the work details and attach photos or video from the site.</p><form id="upload-form"><div class="form-grid"><label>Work date<input name="date" type="date" required></label><label>Project<select name="project" id="upload-project" required></select></label><label>Task type<div class="inline-select"><select name="category" id="upload-category" required></select><button type="button" class="add-category" id="add-category" title="Add a category">＋</button></div></label><label>Work status<select name="status" id="upload-status" required></select></label><label>Progress <span class="progress-value" id="progress-value">0%</span><input name="progress" id="progress-input" type="range" min="0" max="100" value="0"></label></div><label class="description-label">Description <span>Optional · appears on hover</span><textarea name="description" rows="3" placeholder="What was done? Any notes for the team?"></textarea></label><label class="drop-zone" id="drop-zone"><input id="file-input" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,video/x-msvideo,video/x-matroska,video/mpeg,video/ogg" multiple><span class="drop-icon">↑</span><strong>Drop files here, or <em>browse</em></strong><small>Attach as many images or videos as needed</small><div class="file-preview" id="file-preview"></div></label><div class="form-error" id="upload-error"></div><div class="form-actions"><button type="button" class="button button-soft" data-close="upload-modal">Cancel</button><button class="button button-primary" type="submit">Publish update <span>→</span></button></div></form></div></div>
+  <div class="modal-backdrop hidden" id="detail-modal"><div class="modal detail-modal"><button class="modal-close" data-close="detail-modal" aria-label="Close">×</button><div id="detail-content"></div></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="scripts/manage-menu.js?v=20261214-5"></script><script src="scripts/app.js?v=20261214-5"></script>
+</body>
+</html>

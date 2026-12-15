@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>if(location.protocol==="file:")location.replace("http://localhost:3000/users.html");</script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111716">
+  <title>Manage users | Traffic Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style/styles.css"><link rel="stylesheet" href="style/site.css?v=20261214-5"><link rel="stylesheet" href="style/admin.css"><link rel="stylesheet" href="style/static.css">
+</head>
+<body class="admin-body">
+  <header class="admin-topbar"><a class="admin-brand" href="index.html"><img src="assets/brand.png" alt="Traffic Tech"><span>FIELD OPERATIONS</span></a><nav class="users-nav"><div id="manage-slot"></div><a class="button button-soft" href="index.html">Gallery</a><span class="users-identity" id="users-identity"></span><button class="logout-button hidden" id="users-logout">Sign out ↗</button></nav></header>
+  <main class="admin-main users-main">
+    <section class="admin-login-card hidden" id="users-access"><div class="eyebrow">LEVEL 1 ACCESS</div><h1>User management.</h1><p class="intro" id="users-access-message">Sign in with a Level 1 account to manage users.</p><a class="button button-primary" href="form.html">Go to sign in <span>→</span></a></section>
+    <section id="users-workspace" class="hidden">
+      <div class="admin-heading"><div><div class="eyebrow"><span class="eyebrow-mark"></span> ACCOUNT ADMINISTRATION</div><h1>Manage users</h1><p class="intro">Create accounts and control access to field operations.</p></div><div class="admin-heading-actions"><button class="button button-soft" id="users-theme">☼ &nbsp; Theme</button></div></div>
+      <section class="panel users-add-panel"><div class="admin-record-heading"><div><div class="eyebrow">NEW ACCOUNT</div><h2>Add a user</h2><p class="subheading">Passwords are saved to the local users.xlsx workbook.</p></div><span class="records-count" id="user-count">0 USERS</span></div><form class="admin-user-form" id="user-form"><label>Username<input name="username" maxlength="32" required placeholder="username" autocomplete="off"></label><label>Password<input name="password" type="password" minlength="6" required placeholder="At least 6 characters" autocomplete="new-password"></label><label>First name<input name="firstName" maxlength="60" required></label><label>Last name<input name="lastName" maxlength="60" required></label><label>Email (optional)<input name="email" type="email" maxlength="120"></label><label>Access level<select name="level" required><option value="3">Level 3 · Post updates</option><option value="2">Level 2 · Work manager</option><option value="1">Level 1 · Administrator</option></select></label><button class="button button-primary" type="submit">Add user <span>＋</span></button></form><p class="admin-error" id="user-error"></p></section>
+      <section class="panel users-list-panel"><div class="admin-record-heading"><div><div class="eyebrow">TEAM DIRECTORY</div><h2>Team accounts</h2><p class="subheading">Edit a user's name, login, password, or access level.</p></div></div><label class="management-search"><span>⌕</span><input id="user-search" type="search" placeholder="Search users by name, username, email, or access level…" aria-label="Search users"></label><div class="admin-user-list" id="user-list"></div></section>
+      <footer class="page-footer"><span><b>TTG</b> &nbsp; Field work, clearly tracked.</span><span>TRAFFIC TECH GROUP &nbsp;·&nbsp; SAUDI ARABIA</span></footer>
+    </section>
+  </main>
+  <div class="toast" id="users-toast"></div>
+  <script src="scripts/manage-menu.js?v=20261214-5"></script><script src="scripts/users.js?v=20261214-5"></script>
+</body>
+</html>
